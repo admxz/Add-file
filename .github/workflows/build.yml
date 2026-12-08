@@ -5,10 +5,14 @@ on:
     branches: [ main, master ]
 jobs:
   build:
-    runs-on: macos-14
-    timeout-minutes: 45
+    runs-on: macos-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Show macos info
+        run: |
+          sw_vers
+          xcodebuild -version
       - name: Unzip source
         run: |
           ls -la
